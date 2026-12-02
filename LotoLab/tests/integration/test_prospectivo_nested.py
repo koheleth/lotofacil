@@ -58,3 +58,30 @@ def test_nested_sem_vazamento(historico):
     pd.testing.assert_frame_equal(a[a.concurso <= 1021][cols].reset_index(drop=True),
                                   b[b.concurso <= 1021][cols].reset_index(drop=True))
     assert (a.train_end < a.concurso).all()
+
+
+def test_protocolo_p2_congelado_causal_e_checkpoint(cfg_tmp, tmp_path):
+    from lotolab.core.configuracoes import ProspectiveCfg
+    from lotolab.services.importar import historico
+    importar(cfg_tmp)
+    p2 = ProspectiveCfg(protocolo="P2", modelo="quentes-janela", janela=500, jogos=1, budget_cents=350,
+                        checkpoints=[1, 2])
+    cfg = cfg_tmp.model_copy(update={"prospective_protocols": [p2]})
+    r = prospectivo.registrar_prospectivo(cfg, protocolo="P2")[0]
+    assert r["novo"] and r["alvo"] == 3844
+    # mesma ID com definição diferente é recusada; banco impede alteração
+    alterado = cfg_tmp.model_copy(update={"prospective_protocols": [p2.model_copy(update={"janela": 100})]})
+    with pytest.raises(prospectivo.ProtocoloAlterado):
+        prospectivo.registrar_prospectivo(alterado, protocolo="P2")
+    con = sqlite3.connect(cfg_tmp.source.database, isolation_level=None)
+    with pytest.raises(sqlite3.DatabaseError):
+        con.execute("UPDATE protocol SET definition_json='{}'")
+    # causal: o jogo depende só dos concursos < alvo
+    h = historico(cfg)
+    t1 = prospectivo.gerar_portfolio(p2, h, 3000, cfg.seed)
+    alt = h.com_alteracao(3000, np.zeros(len(h), dtype=np.uint32) + np.uint32((1 << 15) - 1))
+    assert np.array_equal(t1, prospectivo.gerar_portfolio(p2, alt, 3000, cfg.seed))
+    st = prospectivo.analisar_protocolo(cfg, "P2")
+    assert st["avaliados"] == 0 and st["analise"] is None and st["concursos_para_detectar_efeito_minimo"] > 10000
+    mu, sd = prospectivo.momentos_nulos_por_jogo(cfg)
+    assert abs(mu - 89.82993551071354) < 1e-9 and 280 < sd < 300

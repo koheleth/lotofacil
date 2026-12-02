@@ -112,6 +112,13 @@ class ProspectiveCfg(BaseModel):
     jogos: int = Field(2, ge=0)
     budget_cents: int = Field(700, ge=0)
     congelado: bool = True
+    janela: int | None = None
+    hipotese: str = "controle nulo: retorno fixo esperado = 25,67%"
+    metrica: str = "receita fixa média por jogo"
+    teste: str = "z unilateral contra a média nula exata, variância nula exata"
+    checkpoints: list[int] = [500, 1000, 2000, 5000]
+    alfa: float = 0.05
+    efeito_minimo_pp: float = 1.0
 
 
 class Config(BaseModel):
@@ -127,6 +134,10 @@ class Config(BaseModel):
     validation: ValidationCfg = ValidationCfg()
     execution: ExecutionCfg = ExecutionCfg()
     prospective: ProspectiveCfg = ProspectiveCfg()
+    prospective_protocols: list[ProspectiveCfg] = []
+
+    def protocolos(self) -> list[ProspectiveCfg]:
+        return self.prospective_protocols or [self.prospective]
 
     def hash(self) -> str:
         return hashlib.sha256(json.dumps(self.model_dump(mode="json"), sort_keys=True).encode()).hexdigest()

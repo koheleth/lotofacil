@@ -23,6 +23,9 @@ python -m lotolab benchmark
 python -m lotolab report [--experiment ID]
 python -m lotolab prospective-register --config configs/prospective.yaml
 python -m lotolab prospective-evaluate --contest 3844
+python -m lotolab prospective-status --protocolo P2 --config configs/prospective.yaml
+python -m lotolab import-payouts --file rateios.csv
+python -m lotolab popularity --jogo "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"
 streamlit run src/lotolab/ui/app.py
 ```
 `--config` também pode vir antes do subcomando. Perfis: `quick` (rápido, validações mantidas), `default`,
@@ -42,3 +45,14 @@ thread local com progresso real (status persistido em `outputs/_jobs/`) e botão
 1. Antes do sorteio: `prospective-register` (registra a previsão SIMULADA do próximo concurso, imutável).
 2. Depois: importe a base atualizada (`import --file …`) e rode `prospective-evaluate --contest N`.
 A anterioridade é o timestamp local; a hora oficial do sorteio não é verificada automaticamente.
+
+Protocolos ficam em `configs/prospective.yaml` (`prospective_protocols`). No primeiro registro a definição é gravada
+na tabela `protocol` com hash; mudar a definição de um ID existente é recusado (crie P3, P4…). Rode
+`prospective-register` antes de CADA sorteio e `prospective-evaluate` depois. `prospective-status` só testa nos
+checkpoints pré-registrados (500, 1000, 2000, 5000 concursos), com alfa dividido entre eles.
+
+## Rateios e popularidade
+Formato do CSV de rateios (`;` ou `,`, valores em reais pt-BR, vazio = desconhecido):
+`Concurso;Ganhadores_15;Rateio_15;Ganhadores_14;Rateio_14;Arrecadacao`. Com ≥ 50 concursos com ganhadores,
+`popularity` ajusta uma regressão de Poisson (ganhadores ~ popularidade do resultado) e mostra o multiplicador
+estimado do rateio (> 1 = divide com menos gente). A chance de acertar nunca muda.

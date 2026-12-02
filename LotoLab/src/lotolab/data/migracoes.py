@@ -79,6 +79,26 @@ CREATE TRIGGER forecast_sem_delete BEFORE DELETE ON forecast BEGIN
   SELECT RAISE(ABORT, 'previsão registrada não pode ser apagada');
 END;
 """),
+    (2, """
+CREATE TABLE protocol(
+  id TEXT PRIMARY KEY, definition_hash TEXT NOT NULL, definition_json TEXT NOT NULL,
+  registered_at TEXT NOT NULL, first_target INTEGER NOT NULL
+);
+CREATE TRIGGER protocol_imutavel BEFORE UPDATE ON protocol BEGIN
+  SELECT RAISE(ABORT, 'protocolo registrado é imutável; crie um novo ID');
+END;
+CREATE TRIGGER protocol_sem_delete BEFORE DELETE ON protocol BEGIN
+  SELECT RAISE(ABORT, 'protocolo registrado não pode ser apagado');
+END;
+CREATE TABLE payout_import(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, sha256 TEXT NOT NULL UNIQUE,
+  imported_at TEXT NOT NULL, rows INTEGER NOT NULL
+);
+CREATE TABLE contest_sales(
+  payout_import_id INTEGER NOT NULL, contest_id INTEGER NOT NULL, sales_cents INTEGER,
+  PRIMARY KEY(payout_import_id, contest_id)
+);
+"""),
 ]
 
 

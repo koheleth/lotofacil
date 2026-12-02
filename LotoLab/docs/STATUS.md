@@ -38,6 +38,14 @@ scikit-learn 1.9.1, streamlit 1.68.0 (versões exatas em `requirements.lock` e e
   retrospectivo; não é critério de promoção.
 - Benchmark: avaliação exata de 10 jogos em 0,97–1,06 s (≈3,1–3,4 M sorteios/s), MC concorda com o exato (|z| < 1).
 
+## Adicionado depois da primeira entrega
+- `financeiro/rateio.py` + `import-payouts` + `popularity`: índice de popularidade, importação manual de rateios e
+  modelo Poisson do efeito no rateio de 14/15. **Sem rateios importados, só o índice heurístico existe.**
+- Protocolos prospectivos congelados (`configs/prospective.yaml`): P1 (controle nulo, 2 jogos) e **P2 (15 mais
+  frequentes nos 500 concursos anteriores, 1 jogo)**. Ambos registrados para o concurso 3844 no banco local
+  (P2: forecast 2, 14:21:40 UTC). Poder: detectar +1 p.p. exige ≈ 35.000 concursos (α = 0,0125 por checkpoint);
+  no checkpoint de 5.000 o menor efeito detectável é ≈ 2,6 p.p.
+
 ## Pendências / próximos passos
 1. Fase 7: localizar documentação oficial da Caixa (sorteios, rateios, preços, vigências) e implementar
    `data/caixa.py` com cache, timeout e conferência — sem inventar endpoint. Conferir a data do concurso 3082.

@@ -89,3 +89,24 @@ prospective:
   jogos: 2
   budget_cents: 700
   congelado: true
+# Protocolos prospectivos CONGELADOS. Uma vez registrados no banco, qualquer alteração de um ID é recusada.
+prospective_protocols:
+  - protocolo: P1
+    modelo: nulo-uniforme-disperso
+    jogos: 2
+    budget_cents: 700
+    congelado: true
+    hipotese: "controle nulo (motor uniforme)"
+    checkpoints: [500, 1000, 2000, 5000]
+  - protocolo: P2
+    modelo: quentes-janela
+    janela: 500
+    jogos: 1
+    budget_cents: 350
+    congelado: true
+    hipotese: "apostar as 15 dezenas mais frequentes nos 500 concursos anteriores ao alvo rende MAIS que 25,67% (retorno fixo esperado sob uniformidade)"
+    metrica: "receita fixa média por jogo (11–13 pontos)"
+    teste: "z unilateral (H1: média > R$ 0,8983) com média e desvio-padrão nulos exatos; análise só nos checkpoints; alfa dividido por Bonferroni entre checkpoints"
+    checkpoints: [500, 1000, 2000, 5000]
+    alfa: 0.05
+    efeito_minimo_pp: 1.0

@@ -195,6 +195,12 @@ def cobertura():
     st.subheader("Matriz de interseções (dezenas em comum)")
     st.plotly_chart(px.imshow(matriz_intersecoes(jogos), text_auto=True, color_continuous_scale="Blues"),
                     use_container_width=True)
+    from ...financeiro.rateio import indice_heuristico
+    h = historico_ou_none()
+    ant = int(h.masks[-1]) if h is not None else None
+    st.write("Índice HEURÍSTICO de popularidade por jogo (0 = típico; maior = padrão mais jogado → divide mais o "
+             "rateio de 14/15; não calibrado sem dados de ganhadores):",
+             [round(indice_heuristico(j, ant), 1) for j in jogos])
     bal = balanceamento(jogos)
     st.write(f"Frequência individual r_i (ideal 0,6m = {bal['ideal']:.1f}): {bal['r']}")
     if st.button("Avaliação EXATA sobre as 3.268.760 combinações"):

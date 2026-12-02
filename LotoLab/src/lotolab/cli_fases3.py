@@ -21,7 +21,7 @@ def cmd_models(a, cfg):
 
 def cmd_pros_reg(a, cfg):
     from .services.prospectivo import registrar_prospectivo
-    r = registrar_prospectivo(cfg)
+    r = registrar_prospectivo(cfg, protocolo=a.protocolo)
     print(json.dumps(r, indent=2, ensure_ascii=False))
     print("SIMULAÇÃO: nenhum bilhete foi comprado ou enviado.")
     return 0
@@ -30,6 +30,25 @@ def cmd_pros_reg(a, cfg):
 def cmd_pros_eval(a, cfg):
     from .services.prospectivo import avaliar_prospectivo
     print(json.dumps(avaliar_prospectivo(cfg, a.contest), indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_pros_status(a, cfg):
+    from .services.prospectivo import analisar_protocolo
+    print(json.dumps(analisar_protocolo(cfg, a.protocolo), indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_import_payouts(a, cfg):
+    from .services.popularidade import importar
+    print(json.dumps(importar(cfg, a.file), indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_popularity(a, cfg):
+    from .services.popularidade import avaliar_jogos
+    jogos = [[int(x) for x in j.replace(",", " ").split()] for j in a.jogo]
+    print(json.dumps(avaliar_jogos(cfg, jogos), indent=2, ensure_ascii=False))
     return 0
 
 
@@ -42,7 +61,18 @@ def registrar(sub) -> None:
     s.set_defaults(func=cmd_models)
     s = sub.add_parser("prospective-register", help="registrar previsão SIMULADA imutável do próximo concurso")
     s.add_argument("--config", dest="config_sub", default=None)
+    s.add_argument("--protocolo", default=None, help="ID do protocolo (padrão: todos da configuração)")
     s.set_defaults(func=cmd_pros_reg)
     s = sub.add_parser("prospective-evaluate", help="avaliar previsões registradas após importar o resultado")
     s.add_argument("--contest", type=int, required=True)
     s.set_defaults(func=cmd_pros_eval)
+    s = sub.add_parser("prospective-status", help="análise do protocolo nos checkpoints pré-registrados")
+    s.add_argument("--protocolo", required=True)
+    s.add_argument("--config", dest="config_sub", default=None)
+    s.set_defaults(func=cmd_pros_status)
+    s = sub.add_parser("import-payouts", help="importar rateios e nº de ganhadores (CSV manual)")
+    s.add_argument("--file", required=True)
+    s.set_defaults(func=cmd_import_payouts)
+    s = sub.add_parser("popularity", help="índice de popularidade e efeito estimado no rateio de 14/15")
+    s.add_argument("--jogo", action="append", required=True, help='15 dezenas, ex.: "1 2 3 ... 15" (repita)')
+    s.set_defaults(func=cmd_popularity)

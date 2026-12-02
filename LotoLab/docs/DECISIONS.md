@@ -22,4 +22,6 @@
 | D-018 | Backtests volumosos em CSV (`;`, UTF-8 com BOM, compatível com Excel pt-BR) + Parquet; o SQLite guarda só catálogo/decisões/prospectivo | §5.3 | — |
 | D-019 | Anomalia da fonte: concurso 3082 datado 08/04/2024 (anterior ao 3081, 17/04/2024). Registrada como alerta `datas_incoerentes`; **não corrigida** | não inventar dados; spec pede relatório | conferir com fonte oficial (fase 7) |
 | D-020 | `ruff` com E501 relaxado só em `services/` e `ui/` (tabelas Markdown em f-strings) | legibilidade | — |
+| D-022 | Popularidade estimada por Poisson dos ganhadores do resultado sorteado (offset = apostas/D); fração esperada E[1/(1+K)] = (1−e^{−λ})/λ. Sem dados: índice heurístico rotulado "não calibrado" | não há fonte de rateios na base; nada é inventado | modelos de escolha de apostadores |
+| D-023 | Protocolos prospectivos congelados por hash em tabela imutável; teste z unilateral com média/DP nulos exatos, só nos checkpoints 500/1000/2000/5000 com Bonferroni (alfa 0,0125 cada) | evita olhar repetido e mudança de regra após ver dados | gasto de alfa O'Brien–Fleming |
 | D-021 | MLP/LSTM/Transformer, XGBoost/LightGBM e FastAPI não implementados nesta versão | spec os marca como opcionais; série curta e risco de overfitting | extras futuros |
