@@ -36,3 +36,9 @@ Os prêmios e o preço da aposta são aproximados; ajuste com `--preco` e
   com os prêmios padrão), seja qual for a estratégia ou o tamanho da aposta.
 - Diferenças entre estratégias no backtest vêm de sorte (um único 14 acertos
   muda o resultado) e desaparecem com `--sinteticos` grande.
+
+## LotoLab
+
+A pasta [`LotoLab/`](LotoLab/) contém o laboratório completo de pesquisa e simulação (motor matemático exato,
+backtest walk-forward, estatística, otimização, modelos e interface Streamlit). Veja `LotoLab/README.md`.
+Uso exclusivo para pesquisa: nenhuma aposta real é feita e nenhum resultado simulado é promessa de retorno.

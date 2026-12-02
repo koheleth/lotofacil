@@ -11,7 +11,7 @@ from .importar import abrir_banco, historico
 
 
 def executar_estatistica(cfg: Config, reps: int | None = None, inicio: int | None = None, fim: int | None = None,
-                         progresso=None) -> dict:
+                         progresso=None, cancelar=None) -> dict:
     h = historico(cfg)
     sel = (h.concursos >= (inicio or 1)) & (h.concursos <= (fim or int(h.concursos[-1])))
     mat = h.matriz()[sel]
@@ -21,7 +21,7 @@ def executar_estatistica(cfg: Config, reps: int | None = None, inicio: int | Non
                                              "simulacoes_nulas": reps,
                                              "rotulo": "exploratório retrospectivo (histórico já examinado)"})
     try:
-        r = executar_pesquisa(mat, bolas, reps, cfg.seed, cfg.validation.alpha, progresso)
+        r = executar_pesquisa(mat, bolas, reps, cfg.seed, cfg.validation.alpha, progresso, cancelar)
         r["concursos"] = int(sel.sum())
         (ex.dir / "report.md").write_text(relatorio_estatistica(r), encoding="utf-8")
         ex.finalizar("ok", r)

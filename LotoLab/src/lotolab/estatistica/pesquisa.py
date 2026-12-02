@@ -73,12 +73,14 @@ def estatisticas_globais(mat: np.ndarray) -> dict[str, float]:
 
 
 def executar_pesquisa(mat: np.ndarray, bolas: np.ndarray | None, reps: int, seed: int, alfa: float = 0.05,
-                      progresso=None) -> dict:
+                      progresso=None, cancelar=None) -> dict:
     obs = estatisticas_globais(mat)
     nulos: dict[str, list[float]] = {k: [] for k in obs}
     pos_nulo: list[float] = []
     pos_obs = diagnosticos.chi2_posicoes(bolas) if bolas is not None else None
     for r in range(reps):
+        if cancelar is not None and cancelar():
+            raise InterruptedError("pesquisa cancelada")
         sim = historia_nula(len(mat), rng_derivado(seed, "pesquisa", r))
         for k, v in estatisticas_globais(sim).items():
             nulos[k].append(v)
