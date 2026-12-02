@@ -1,0 +1,25 @@
+{
+  "modelos_ref": 44,
+  "modelos_novo": 44,
+  "linhas_csv_ref": 125092,
+  "linhas_novas": 125092,
+  "cabecalho_csv": [
+    "Concurso",
+    "Estrutura",
+    "Criterio",
+    "Jogos",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "Receita fixa R$",
+    "Custo R$",
+    "Recuperou custo",
+    "Apostas simuladas"
+  ],
+  "linhas_diferentes": 0,
+  "diferencas_json": [],
+  "csv_vs_json_agregados": [],
+  "identico": true
+}

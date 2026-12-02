@@ -1,0 +1,59 @@
+{
+  "id": "20261202T115441Z_estatistica_d428866d",
+  "tipo": "estatistica",
+  "status": "ok",
+  "iniciado_em": "2026-12-02T11:54:41+00:00",
+  "config_hash": "d428866d40ec4e08427976e5ae5a4d16dd114b811cb639d1a8492804c0a8c40d",
+  "seed": 20261202,
+  "modo": "research_simulation",
+  "perfil": "default",
+  "regras": {
+    "mode": "fixed_reference",
+    "ticket_cents": 350,
+    "fixed_prizes_cents": {
+      "11": 700,
+      "12": 1400,
+      "13": 3500
+    },
+    "variable_payout_policy": "unknown",
+    "effective_from": null,
+    "effective_to": null,
+    "source": "referência de estudo do CLAUDE.md §5.2 — não verificada como vigente"
+  },
+  "codigo_hash": "addf56fea8e9767816ce250ab95569915ce9a96dd78512367c373ee93333860b",
+  "git": "a074cfa51e51afce40d6596c5bb59f971cf8102f",
+  "versoes": {
+    "python": "3.13.18",
+    "lotolab": "0.1.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5",
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "pymoo": "0.6.2",
+    "ortools": "9.15.6755",
+    "scikit-learn": "1.9.1",
+    "streamlit": "1.68.0",
+    "plotly": "7.2.0",
+    "pyarrow": "26.0.1"
+  },
+  "ambiente": {
+    "plataforma": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "processador": "x86_64",
+    "cpus": 4
+  },
+  "dataset_sha256": "bea488c8bfb7a1606db8d8aeafc700891da336cd87750245d46828e54a02a535",
+  "concursos": 3843,
+  "simulacoes_nulas": 500,
+  "rotulo": "exploratório retrospectivo (histórico já examinado)",
+  "erro": null,
+  "finalizado_em": "2026-12-02T11:56:19+00:00",
+  "duracao_s": 97.952,
+  "arquivos": {
+    "config.resolved.yaml": "a99013caa232ed48e398af38dd31f21d1e6d9a67437a9a7f37492707cb0eadd8",
+    "metrics.json": "8b73b98359294b313399333308a33897cf264e68c62bf6b471c823e25e78be62",
+    "report.md": "dda800be20ffef2c85a214f98846fe2caea25d321f1ac5603bdf73df05250e50",
+    "run.log": "ac9f56c75182e4a2aa281b7475e3e3f4ecf179aa9917363935c48473489b6542"
+  }
+}

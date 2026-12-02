@@ -1,0 +1,69 @@
+{
+  "m": 10,
+  "D": 3268760,
+  "universo": {
+    "tempo_s": 0.199333939999633,
+    "pico_python_mb": 172.46376037597656,
+    "bytes": 13075040
+  },
+  "exato": {
+    "tempo_s": 0.9715649899999335,
+    "pico_python_mb": 21.00471782684326,
+    "throughput_sorteios_por_s": 3364427.5304735135,
+    "lote": 131072
+  },
+  "monte_carlo": {
+    "amostras": 200000,
+    "tempo_s": 0.145509208999556,
+    "pico_python_mb": 76.30049896240234
+  },
+  "cobertura_vizinhanca": {
+    "tempo_s": 0.0052770249999412044,
+    "resultados": 1510
+  },
+  "exato_vs_mc": {
+    "p_recuperacao": {
+      "exato": 0.023192892717727825,
+      "mc": 0.023064999999999995,
+      "erro_padrao_mc": 0.0003356561169932703,
+      "z": -0.3810230508338798,
+      "dentro_4_ep": true
+    },
+    "p_perda_integral": {
+      "exato": 0.31599627993489887,
+      "mc": 0.316545,
+      "erro_padrao_mc": 0.001040058322823773,
+      "z": 0.5275858603884506,
+      "dentro_4_ep": true
+    },
+    "p_recupera_50": {
+      "exato": 0.14810662147113893,
+      "mc": 0.147615,
+      "erro_padrao_mc": 0.0007931734103429085,
+      "z": -0.6198158747232726,
+      "dentro_4_ep": true
+    }
+  },
+  "rss_max_mb": 221.6640625,
+  "hardware": {
+    "plataforma": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "processador": "x86_64",
+    "cpus": 4
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "lotolab": "0.1.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5",
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "pymoo": "0.6.2",
+    "ortools": "9.15.6755",
+    "scikit-learn": "1.9.1",
+    "streamlit": "1.68.0",
+    "plotly": "7.2.0",
+    "pyarrow": "26.0.1"
+  }
+}
