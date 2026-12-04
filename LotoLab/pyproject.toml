@@ -1,0 +1,53 @@
+[project]
+name = "lotolab"
+version = "0.1.0"
+description = "LotoLab — laboratório de pesquisa e simulação matemática da Lotofácil (sem apostas reais)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-2.0-or-later" }
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scipy>=1.13",
+  "openpyxl>=3.1",
+  "pydantic>=2.7",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+otimizacao = ["pymoo>=0.6.1", "ortools>=9.10"]
+ml = ["scikit-learn>=1.5"]
+ui = ["streamlit>=1.36", "plotly>=5.22"]
+parquet = ["pyarrow>=16"]
+dev = ["pytest>=8", "ruff>=0.5"]
+completo = ["lotolab[otimizacao,ml,ui,parquet,dev]"]
+
+[project.scripts]
+lotolab = "lotolab.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: testes demorados (universo completo, backtest completo)"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# serviços montam tabelas Markdown longas em f-strings; quebrar prejudica a leitura
+"src/lotolab/services/*.py" = ["E501"]
+"src/lotolab/ui/**/*.py" = ["E501"]
+"src/lotolab/estatistica/catalogo.py" = ["E501"]

@@ -1,0 +1,85 @@
+{
+  "id": "20261202T120054Z_modelos_d428866d",
+  "tipo": "modelos",
+  "status": "ok",
+  "iniciado_em": "2026-12-02T12:00:54+00:00",
+  "config_hash": "d428866d40ec4e08427976e5ae5a4d16dd114b811cb639d1a8492804c0a8c40d",
+  "seed": 20261202,
+  "modo": "research_simulation",
+  "perfil": "default",
+  "regras": {
+    "mode": "fixed_reference",
+    "ticket_cents": 350,
+    "fixed_prizes_cents": {
+      "11": 700,
+      "12": 1400,
+      "13": 3500
+    },
+    "variable_payout_policy": "unknown",
+    "effective_from": null,
+    "effective_to": null,
+    "source": "referência de estudo do CLAUDE.md §5.2 — não verificada como vigente"
+  },
+  "codigo_hash": "7132823568a2c168a5470c702727d1c0966fc4f8f6a0749430f28c0517754f6c",
+  "git": "9251ab35855870c56ca8389b2c2388bf157f5e71",
+  "versoes": {
+    "python": "3.13.18",
+    "lotolab": "0.1.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5",
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "pymoo": "0.6.2",
+    "ortools": "9.15.6755",
+    "scikit-learn": "1.9.1",
+    "streamlit": "1.68.0",
+    "plotly": "7.2.0",
+    "pyarrow": "26.0.1"
+  },
+  "ambiente": {
+    "plataforma": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "processador": "x86_64",
+    "cpus": 4
+  },
+  "dataset_sha256": "bea488c8bfb7a1606db8d8aeafc700891da336cd87750245d46828e54a02a535",
+  "familias": [
+    "uniforme",
+    "freq_janela",
+    "ewma",
+    "bayes",
+    "logistica"
+  ],
+  "inicio": 1001,
+  "fim": 3843,
+  "protocolo": {
+    "metrica": "brier",
+    "campeao_inicial": "uniforme",
+    "alfa": 0.05,
+    "correcao": "holm",
+    "efeito_minimo": 0.0005,
+    "min_concursos": 500,
+    "revisar_a_cada": 100,
+    "promocao_preditiva": false,
+    "criterios_secundarios": "recuperação fixa e cobertura 14+ reportadas, sem peso na decisão"
+  },
+  "feature_schema": "features-v1:z_janela_10,z_janela_25,z_janela_50,z_janela_100,z_janela_200,z_janela_500,z_acumulado,log_atraso,seq_presenca,lag1,lag2,ewma_10,ewma_50",
+  "motor": "predictive_experimental",
+  "registro_protocolo_em": "2026-12-02T12:00:54+00:00",
+  "rotulo": "retrospectivo (histórico já explorado)",
+  "erro": null,
+  "finalizado_em": "2026-12-02T12:11:44+00:00",
+  "duracao_s": 649.847,
+  "arquivos": {
+    "config.resolved.yaml": "a99013caa232ed48e398af38dd31f21d1e6d9a67437a9a7f37492707cb0eadd8",
+    "decisoes.csv": "00d59a2cd56c7a9b90dca0f178f3213d51267a341e21eebee81b6031cc6a0be3",
+    "decisoes.parquet": "9f5f50e088bd18bc384d497e97733907f8edaada5a28234a20810a186abf4a3a",
+    "metrics.json": "5cf9566b4ad7b67a4fe89fdd39e78b8f21f7c298ca02b168a51645b43c56aca8",
+    "protocolo.json": "c5c5e52d57ef68c56cbba2f489f49b8978dceee8a5804cf04d9bccddb9aa504d",
+    "report.md": "396b54455cfcee99d3b9d893b55f3b1226b95140f77987cbaae15f8b500b36fc",
+    "run.log": "4e1fb326b4dd9ef2726402bc3c8baf6e36fa302dc7f1877205125a14729d0f69",
+    "scores.csv": "21639b078566abca93485957a48978831b3997ff870d09e24602d9ff42cc7122",
+    "scores.parquet": "ebf2b65acb13e4eb2fae3cadbac7cbac5f8b48bb7a17b95e3a9fa044e03ce4fa"
+  }
+}

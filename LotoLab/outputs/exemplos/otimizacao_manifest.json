@@ -1,0 +1,65 @@
+{
+  "id": "20261202T115619Z_otimizacao_d428866d",
+  "tipo": "otimizacao",
+  "status": "ok",
+  "iniciado_em": "2026-12-02T11:56:19+00:00",
+  "config_hash": "d428866d40ec4e08427976e5ae5a4d16dd114b811cb639d1a8492804c0a8c40d",
+  "seed": 20261202,
+  "modo": "research_simulation",
+  "perfil": "default",
+  "regras": {
+    "mode": "fixed_reference",
+    "ticket_cents": 350,
+    "fixed_prizes_cents": {
+      "11": 700,
+      "12": 1400,
+      "13": 3500
+    },
+    "variable_payout_policy": "unknown",
+    "effective_from": null,
+    "effective_to": null,
+    "source": "referência de estudo do CLAUDE.md §5.2 — não verificada como vigente"
+  },
+  "codigo_hash": "7132823568a2c168a5470c702727d1c0966fc4f8f6a0749430f28c0517754f6c",
+  "git": "9251ab35855870c56ca8389b2c2388bf157f5e71",
+  "versoes": {
+    "python": "3.13.18",
+    "lotolab": "0.1.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5",
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "pymoo": "0.6.2",
+    "ortools": "9.15.6755",
+    "scikit-learn": "1.9.1",
+    "streamlit": "1.68.0",
+    "plotly": "7.2.0",
+    "pyarrow": "26.0.1"
+  },
+  "ambiente": {
+    "plataforma": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "processador": "x86_64",
+    "cpus": 4
+  },
+  "motor": "uniform_combinatorial",
+  "tamanhos": [
+    2,
+    4,
+    6,
+    10
+  ],
+  "avaliacao_busca": "Monte Carlo com CRN",
+  "finalistas": "exata",
+  "erro": null,
+  "finalizado_em": "2026-12-02T12:00:52+00:00",
+  "duracao_s": 272.865,
+  "arquivos": {
+    "config.resolved.yaml": "a99013caa232ed48e398af38dd31f21d1e6d9a67437a9a7f37492707cb0eadd8",
+    "metrics.json": "4984929eab5aee29ddb53e23d0ae878ea598c7105463ba0fc197a489b5a3cbb6",
+    "pareto.csv": "8bce0451559747eca72ecaa074d09df77bcbb9a1949318b1ac0501ae47b58f20",
+    "report.md": "fb1a235784cda3900ec6e07f04bdbb4677ca54297ac59b77d80de5e5e6d12149",
+    "run.log": "274cd6210593da19033a10f212c53f9affaf3e6860808d5a1131a32b326ba9a0"
+  }
+}

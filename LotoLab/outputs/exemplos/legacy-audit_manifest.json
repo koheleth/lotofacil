@@ -1,0 +1,57 @@
+{
+  "id": "20261202T115346Z_legacy-audit_d428866d",
+  "tipo": "legacy-audit",
+  "status": "ok",
+  "iniciado_em": "2026-12-02T11:53:46+00:00",
+  "config_hash": "d428866d40ec4e08427976e5ae5a4d16dd114b811cb639d1a8492804c0a8c40d",
+  "seed": 20261202,
+  "modo": "research_simulation",
+  "perfil": "default",
+  "regras": {
+    "mode": "fixed_reference",
+    "ticket_cents": 350,
+    "fixed_prizes_cents": {
+      "11": 700,
+      "12": 1400,
+      "13": 3500
+    },
+    "variable_payout_policy": "unknown",
+    "effective_from": null,
+    "effective_to": null,
+    "source": "referência de estudo do CLAUDE.md §5.2 — não verificada como vigente"
+  },
+  "codigo_hash": "addf56fea8e9767816ce250ab95569915ce9a96dd78512367c373ee93333860b",
+  "git": "a074cfa51e51afce40d6596c5bb59f971cf8102f",
+  "versoes": {
+    "python": "3.13.18",
+    "lotolab": "0.1.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5",
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "pymoo": "0.6.2",
+    "ortools": "9.15.6755",
+    "scikit-learn": "1.9.1",
+    "streamlit": "1.68.0",
+    "plotly": "7.2.0",
+    "pyarrow": "26.0.1"
+  },
+  "ambiente": {
+    "plataforma": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "processador": "x86_64",
+    "cpus": 4
+  },
+  "arquivo": "/home/user/lotofacil/LotoLab/reference/lotofacil_auditoria.zip",
+  "dataset_sha256": "bea488c8bfb7a1606db8d8aeafc700891da336cd87750245d46828e54a02a535",
+  "erro": null,
+  "finalizado_em": "2026-12-02T11:54:05+00:00",
+  "duracao_s": 19.111,
+  "arquivos": {
+    "comparacao.json": "c0fe5abc3d1ac73ee9e2ae2ee93cf40e66956eee12bf15b61b1f16da4e8adb73",
+    "config.resolved.yaml": "a99013caa232ed48e398af38dd31f21d1e6d9a67437a9a7f37492707cb0eadd8",
+    "metrics.json": "7c63d824e0a60ee71c2e26ccc2aaff4edcd50ca4a43f1e1281581dda6c6d0c8e",
+    "run.log": "04e7f75d3cb5159a9740f5c83273c13811fa3b46a4c35901f9a7b4184246d7d1"
+  }
+}
